@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>FactoryIQ Manufacturing Excellence Portal</title>
+<meta name="claude:search" content="Manufacturing portal demo for customers and internal teams. Sign in as a role, then track projects, production, quality, supply chain, repairs and AI risk predictions on a dashboard. Resembles an ERP/MES customer portal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f9;--c:#fff;--ink:#1c2430;--mut:#6b7686;--ln:#e1e6ed;--b:#0b5fff;--sd:#101a2b;--ok:#d9f5e3;--okt:#13693a;--wn:#fff1cc;--wnt:#8a5a00;--er:#fde0de;--ert:#a3221a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141f;--c:#172033;--ink:#e6ebf4;--mut:#93a0b5;--ln:#26324a;--ok:#12372a;--okt:#7be0a8;--wn:#3d3010;--wnt:#f5c75a;--er:#40181a;--ert:#ff9a93;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e141f;--c:#172033;--ink:#e6ebf4;--mut:#93a0b5;--ln:#26324a;--ok:#12372a;--okt:#7be0a8;--wn:#3d3010;--wnt:#f5c75a;--er:#40181a;--ert:#ff9a93;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{display:flex;min-height:100vh}nav{width:220px;background:var(--sd);color:#c7d2e5;flex-shrink:0;padding:14px 0}
+nav b{display:block;color:#fff;font-size:16px;padding:0 16px}nav small{display:block;padding:0 16px 10px;color:#7f90ad}nav a{display:block;padding:6px 16px;color:#c7d2e5;text-decoration:none;cursor:pointer}nav a:hover,nav a.on{background:#1b2a45;color:#fff}
+main{flex:1;min-width:0;padding:18px 22px;max-width:1300px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--mut)}
+h1{font-size:22px;margin:0 0 12px;display:flex;gap:12px;align-items:center}h2{font-size:15px;margin:18px 0 8px}
+.card,.kpi{background:var(--c);border:1px solid var(--ln);border-radius:10px;padding:12px 14px}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.kpi .v{font-size:25px;font-weight:700}.kpi .l,.kpi .s{color:var(--mut);font-size:12px}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-bottom:14px}.ch{height:230px;position:relative}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--c)}table{width:100%;border-collapse:collapse}th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}th{font-size:11px;text-transform:uppercase;color:var(--mut)}
+input,select{padding:6px 9px;border:1px solid var(--ln);border-radius:6px;background:var(--c);color:var(--ink);font:inherit;width:100%}.bar input{width:260px}
+.btn{background:var(--b);color:#fff;border:0;border-radius:6px;padding:6px 13px;cursor:pointer;font:inherit}.btn.sec{background:var(--c);color:var(--ink);border:1px solid var(--ln)}.btn.red{background:#d92d20}.btn.sm{padding:2px 8px;font-size:12px}
+.bd{padding:1px 9px;border-radius:99px;font-size:12px;background:var(--ln);white-space:nowrap}.good{background:var(--ok);color:var(--okt)}.warn{background:var(--wn);color:var(--wnt)}.bad{background:var(--er);color:var(--ert)}
+.al{border-left:4px solid;padding:6px 10px;margin-bottom:5px;background:var(--c);border-radius:4px}.al.bad{border-color:#d92d20;color:var(--ink)}.al.warn{border-color:#f0a400;color:var(--ink)}
+.mut{color:var(--mut)}.rs{margin:2px 0 0;padding-left:16px;color:var(--mut);font-size:12px}.bar{display:flex;gap:8px;margin-bottom:10px}
+#md{display:none;position:fixed;inset:0;background:#0008;align-items:center;justify-content:center;z-index:9}#md.open{display:flex}#md>form,#md>div{background:var(--c);padding:18px;border-radius:10px;width:min(460px,92vw);max-height:90vh;overflow:auto}#md label{display:block;margin:8px 0;font-weight:600}
+.login{max-width:400px;margin:12vh auto;padding:0 16px}.login .card{padding:22px}.meter{height:7px;background:var(--ln);border-radius:5px;overflow:hidden;min-width:70px}.meter i{display:block;height:100%;background:var(--b)}
+@media(max-width:800px){.app{display:block}nav{width:auto;display:flex;flex-wrap:wrap}nav b,nav small{width:100%}}
+
+.lg{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh;padding-top:0}
+.lg-brand{position:relative;overflow:hidden;color:#e8eefb;padding:44px 48px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(900px 500px at 10% 0%,#1d3f8f 0%,transparent 60%),linear-gradient(160deg,#101a2b,#0a1220)}
+.lg-brand:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(#000,transparent 85%)}
+.lg-brand>*{position:relative}
+.lg-logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:#fff}.lg-logo i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--b);font-size:19px}
+.lg-brand h2{font-size:32px;line-height:1.2;margin:0 0 14px;color:#fff;max-width:440px}.lg-brand p{color:#a9b8d4;max-width:430px;margin:0 0 26px;font-size:15px}
+.lg-feat{list-style:none;margin:0;padding:0;display:grid;gap:12px}.lg-feat li{display:flex;gap:12px;align-items:flex-start;color:#d3dcf0}.lg-feat b{display:block;color:#fff}.lg-feat span{font-size:12.5px;color:#93a4c4}
+.lg-feat em{font-style:normal;flex:none;width:30px;height:30px;border-radius:8px;background:#ffffff14;display:grid;place-items:center}
+.lg-foot{font-size:12px;color:#7f90ad}
+.lg-form{display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.lg-box{width:100%;max-width:400px}.lg-box h1{display:block;font-size:26px;margin:0 0 4px}.lg-box .mut{margin:0 0 20px}
+.lg-box label{display:block;font-weight:600;margin:14px 0 5px;font-size:13px}.lg-box input[type=text],.lg-box input[type=password]{padding:10px 12px;font-size:15px}
+.lg-box input:focus{outline:2px solid var(--b);outline-offset:-1px;border-color:var(--b)}
+.lg-pw{position:relative}.lg-pw input{padding-right:64px!important}.lg-pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--b);cursor:pointer;font:inherit;font-size:12px;font-weight:600;padding:4px 8px}
+.lg-row{display:flex;justify-content:space-between;align-items:center;margin:12px 0 16px;font-size:13px}.lg-row label{display:flex;gap:7px;align-items:center;margin:0;font-weight:400}.lg-row input{width:auto}
+.lg-row a{color:var(--b);cursor:pointer;text-decoration:none}.lg-row a:hover{text-decoration:underline}
+.lg-btn{width:100%;padding:11px;font-size:15px;font-weight:600}.lg-btn:disabled{opacity:.65;cursor:wait}
+.lg-err{min-height:20px;margin-top:10px;color:var(--ert);font-size:13px}.lg-info{color:var(--mut);font-size:13px;margin-top:10px}
+.lg-shake{animation:lgs .35s}@keyframes lgs{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.lg-div{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.04em}.lg-div:before,.lg-div:after{content:"";flex:1;height:1px;background:var(--ln)}
+.lg-demo{display:grid;grid-template-columns:1fr 1fr;gap:7px}.lg-demo button{text-align:left;background:var(--c);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit;font-size:12.5px;line-height:1.3}.lg-demo button:hover{border-color:var(--b)}.lg-demo small{display:block;color:var(--mut);font-size:11px}
+.lg-note{font-size:12px;color:var(--mut);margin-top:12px}.lg-note code{background:var(--ln);padding:1px 6px;border-radius:4px}
+@media(max-width:900px){.lg{grid-template-columns:1fr}.lg-brand{padding:24px 22px}.lg-brand h2,.lg-brand p,.lg-feat,.lg-foot{display:none}.lg-form{align-items:flex-start;padding-top:24px}.lg-demo{grid-template-columns:1fr}}
+</style></head><body>
+<div id="root"></div><div id="md"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const CU=['Acme Aerospace','Helios Medical','VoltDrive Motors'],ST=['RND','NPI','PRODUCTION','COMPLETED'],HL=['GREEN','YELLOW','RED'],SEV=['MINOR','MAJOR','CRITICAL'];
+const USERS=[['admin','Admin','ADMIN'],['pm','Priya (Program Manager)','PROGRAM'],['prod','Suresh (Production)','PRODUCTION'],['qa','Anita (Quality)','QUALITY'],['supply','Karthik (Supply Chain)','SUPPLY'],['service','Meena (Service)','SERVICE'],['acme_user','Alice (Customer, Acme Aerospace)','CUSTOMER','Acme Aerospace'],['helios_user','Harish (Customer, Helios Medical)','CUSTOMER','Helios Medical']];
+const W={projects:['ADMIN','PROGRAM'],milestones:['ADMIN','PROGRAM'],production:['ADMIN','PRODUCTION'],inspections:['ADMIN','QUALITY'],ncr:['ADMIN','QUALITY'],suppliers:['ADMIN','SUPPLY'],po:['ADMIN','SUPPLY'],inventory:['ADMIN','SUPPLY'],shipments:['ADMIN','SUPPLY'],rma:['ADMIN','SERVICE'],warranty:['ADMIN','SERVICE'],spares:['ADMIN','SERVICE']};
+const M={
+projects:{t:'Projects',s:'project',sc:'cust',f:[['code','Code'],['name','Name'],['cust','Customer',CU],['stage','Stage',ST],['health','Health',HL],['start','Start','date'],['deadline','Deadline','date']]},
+milestones:{t:'Milestones',s:'milestone',sc:'proj',f:[['proj','Project','proj'],['title','Milestone'],['planned','Planned','date'],['status','Status',['PENDING','IN_PROGRESS','COMPLETED','DELAYED']]]},
+production:{t:'Production',s:'production record',sc:'proj',f:[['date','Date','date'],['proj','Project','proj'],['planned','Planned qty','num'],['output','Output qty','num'],['defects','Defects','num']]},
+inspections:{t:'Inspections',s:'inspection',sc:'proj',f:[['date','Date','date'],['proj','Project','proj'],['type','Type',['AOI','X-ray','Visual','Functional']],['sample','Sample','num'],['defects','Defects','num'],['mode','Defect mode'],['result','Result',['PASS','FAIL','CONDITIONAL']]]},
+ncr:{t:'NCR / Quality events',s:'NCR',sc:'proj',f:[['proj','Project','proj'],['title','Title'],['severity','Severity',SEV],['status','Status',['OPEN','CONTAINMENT','RCA','CORRECTIVE','VERIFICATION','CLOSED']],['opened','Opened','date']]},
+suppliers:{t:'Suppliers',s:'supplier',f:[['name','Name'],['country','Country'],['rating','Rating (1-5)','num'],['lead','Lead time (days)','num']]},
+po:{t:'Purchase orders',s:'purchase order',f:[['po','PO number'],['supplier','Supplier'],['status','Status',['ORDERED','PARTIAL','DELIVERED','CANCELLED']],['ordered','Ordered','date'],['eta','ETA','date'],['delivered','Delivered','date'],['amount','Amount','num']]},
+inventory:{t:'Inventory',s:'inventory item',f:[['sku','SKU'],['name','Item'],['qty','On hand','num'],['min','Min threshold','num'],['lifecycle','Lifecycle',['ACTIVE','NRND','EOL','LTB']]]},
+shipments:{t:'Shipments',s:'shipment',sc:'proj',f:[['tracking','Tracking no.'],['proj','Project','proj'],['carrier','Carrier'],['status','Status',['PREPARING','IN_TRANSIT','CUSTOMS','DELIVERED','EXCEPTION']],['eta','ETA','date']]},
+rma:{t:'Repair requests (RMA)',s:'repair request',sc:'cust',def:{status:'REQUESTED'},pre:'RMA-',f:[['number','No.',0,'auto'],['cust','Customer',CU],['product','Product'],['serial','Serial no.'],['reason','Reason'],['status','Status',['REQUESTED','APPROVED','DIAGNOSING','REPAIRING','SHIPPED_BACK','CLOSED','REJECTED']]]},
+warranty:{t:'Warranty claims',s:'warranty claim',sc:'cust',def:{status:'SUBMITTED'},pre:'WC-',f:[['number','No.',0,'auto'],['cust','Customer',CU],['rma','RMA no.'],['description','Description'],['status','Status',['SUBMITTED','UNDER_REVIEW','APPROVED','REJECTED','CLOSED']]]},
+spares:{t:'Spare parts',s:'spare part',sc:'all',f:[['part','Part no.'],['name','Name'],['stock','Stock','num'],['lifecycle','Lifecycle',['ACTIVE','EOL']]]}};
+const NAV=[['dash','Dashboard'],['ins','AI insights'],...Object.keys(M).map(k=>[k,M[k].t])];
+const GOOD='GREEN PASS COMPLETED DELIVERED ACTIVE CLOSED APPROVED Low'.split(' '),WARN='YELLOW DELAYED IN_TRANSIT CUSTOMS NRND LTB MAJOR CONDITIONAL REQUESTED SUBMITTED Medium UNDER_REVIEW'.split(' '),BAD='RED FAIL CRITICAL EXCEPTION EOL High REJECTED'.split(' ');
+const BK=['status','health','stage','severity','result','lifecycle'];
+const bc=v=>GOOD.includes(v)?'good':WARN.includes(v)?'warn':BAD.includes(v)?'bad':'';
+const D=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)},T=()=>D(0),dd=(a,b)=>(new Date(a)-new Date(b))/864e5,sig=z=>1/(1+Math.exp(-z)),sum=(a,k)=>a.reduce((s,x)=>s+(+x[k]||0),0);
+let DB,me,charts=[],id=1;
+function seed(){let s=7;const R=()=>(s=s*16807%2147483647)/2147483647,ri=(a,b)=>Math.floor(a+R()*(b-a+1)),pk=a=>a[ri(0,a.length-1)];
+const db={};Object.keys(M).forEach(k=>db[k]=[]);const add=(k,o)=>{o.id=id++;db[k].push(o)};
+[['PRJ-1001','Avionics Controller',CU[0],'PRODUCTION','YELLOW',-150,30],['PRJ-1002','Flight Sensor Module',CU[0],'NPI','GREEN',-80,70],['PRJ-2001','Infusion Pump Board',CU[1],'PRODUCTION','RED',-200,-5],['PRJ-2002','Patient Monitor PSU',CU[1],'RND','GREEN',-40,160],['PRJ-3001','EV Inverter Control',CU[2],'NPI','YELLOW',-100,45],['PRJ-3002','Battery Management Unit',CU[2],'PRODUCTION','GREEN',-240,20]].forEach(([code,name,cust,stage,health,a,b])=>{
+add('projects',{code,name,cust,stage,health,start:D(a),deadline:D(b)});
+['Requirements freeze','Design review','Prototype build','Qualification test','FAI approval','Production release'].forEach((t,i)=>{const o=a+Math.round((b-a)*(i+1)/6);add('milestones',{proj:code,title:t,planned:D(o),status:o<0?(R()<{GREEN:.95,YELLOW:.75,RED:.5}[health]?'COMPLETED':'DELAYED'):o<14?'IN_PROGRESS':'PENDING'})});
+if(stage==='PRODUCTION'||stage==='NPI'){const bad=health==='RED'?1.8:1;for(let d=30;d>0;d--){const pl=ri(350,500),out=Math.round(pl*(.8+R()*.2));add('production',{date:D(-d),proj:code,planned:pl,output:out,defects:Math.round(out*(.01+R()*.035)*bad*(1+(30-d)/60))})}
+for(let d=30;d>0;d-=3){const f=R()<(health==='RED'?.35:.15);add('inspections',{date:D(-d),proj:code,type:pk(['AOI','X-ray','Visual','Functional']),sample:50,defects:f?ri(3,9):ri(0,2),mode:pk(['Solder bridge','Missing component','Cold joint','Scratch','Misalignment','Connector damage']),result:f?'FAIL':'PASS'})}}
+if(R()<.85)add('ncr',{proj:code,title:pk(['Solder defects on lot','Connector pin damage','Out-of-spec capacitor']),severity:health==='RED'?'CRITICAL':'MAJOR',status:pk(['OPEN','CONTAINMENT','RCA','CORRECTIVE','CLOSED']),opened:D(-ri(2,25))});
+add('shipments',{tracking:'TRK'+(7000+id),proj:code,carrier:pk(['DHL','FedEx','BlueDart']),status:code==='PRJ-2001'?'EXCEPTION':pk(['IN_TRANSIT','DELIVERED','CUSTOMS']),eta:D(ri(-2,6))})});
+[['SiliconSource Ltd','Taiwan',4,28],['PCB Fab India','India',3,14],['ConnectorWorld','Germany',2,35],['PassivePro','China',3,30],['MetalCraft','India',5,10]].forEach(([name,country,rating,lead])=>add('suppliers',{name,country,rating,lead}));
+for(let i=0;i<14;i++){const sp=pk(db.suppliers),od=-ri(5,60),eta=od+sp.lead,st=pk(['DELIVERED','DELIVERED','ORDERED','PARTIAL']);add('po',{po:'PO-'+(5000+i),supplier:sp.name,status:st,ordered:D(od),eta:D(eta),delivered:st==='DELIVERED'?D(eta+ri(-2,sp.rating<4?9:2)):'',amount:ri(500,20000)})}
+[['Microcontroller',120,200,'ACTIVE'],['Capacitor 10uF',5000,3000,'ACTIVE'],['Connector 40-pin',60,150,'NRND'],['PCB blank rev C',300,250,'ACTIVE'],['Power MOSFET',80,100,'EOL'],['Sensor module',40,80,'LTB']].forEach(([name,qty,min,lifecycle],i)=>add('inventory',{sku:'SKU-'+(100+i),name,qty,min,lifecycle}));
+[['Control board',25,'ACTIVE'],['Power supply unit',4,'ACTIVE'],['Display module',0,'ACTIVE'],['Sensor probe',12,'EOL']].forEach(([name,stock,lifecycle],i)=>add('spares',{part:'SP-'+(200+i),name,stock,lifecycle}));
+[[CU[0],'Avionics Controller','SN3001','REQUESTED'],[CU[1],'Infusion Pump Board','SN3002','DIAGNOSING'],[CU[2],'Battery Management Unit','SN3003','REPAIRING'],[CU[1],'Infusion Pump Board','SN3004','CLOSED']].forEach(([cust,product,serial,status],i)=>{add('rma',{number:'RMA-'+(1001+i),cust,product,serial,reason:'Unit fails power-on self test',status});if(i<3)add('warranty',{number:'WC-'+(501+i),cust,rma:'RMA-'+(1001+i),description:'Claim under 12-month warranty',status:pk(['SUBMITTED','UNDER_REVIEW','APPROVED'])})});
+return db}
+const save=()=>{try{localStorage.setItem('fiq_db',JSON.stringify(DB))}catch(e){}};
+function load(){try{const s=localStorage.getItem('fiq_db');if(s){const d=JSON.parse(s);id=1+Math.max(0,...Object.values(d).flat().map(x=>x.id));return d}}catch(e){}return seed()}
+const CUST=()=>me.r==='CUSTOMER',pc=c=>DB.projects.filter(p=>p.cust===c).map(p=>p.code);
+const vis=k=>!CUST()||!!M[k].sc,canW=k=>W[k]&&W[k].includes(me.r),canC=k=>canW(k)||(CUST()&&['rma','warranty'].includes(k));
+function rows(k){const m=M[k],a=DB[k];if(!CUST()||m.sc==='all')return a;if(m.sc==='cust')return a.filter(x=>x.cust===me.c);if(m.sc==='proj'){const c=pc(me.c);return a.filter(x=>c.includes(x.proj))}return[]}
+const cell=(k,v)=>BK.includes(k)&&v?`<span class="bd ${bc(v)}">${esc(String(v).replace(/_/g,' '))}</span>`:esc(v);
+/* ---- AI risk models ---- */
+const band=p=>p>=.65?'High':p>=.35?'Medium':'Low';
+function fit(y){const n=y.length;if(n<2)return[0,y[0]||0];const mx=(n-1)/2,my=y.reduce((a,b)=>a+b,0)/n;let nu=0,de=0;y.forEach((v,i)=>{nu+=(i-mx)*(v-my);de+=(i-mx)**2});const sl=nu/de;return[sl,my-sl*mx]}
+function dRisk(p){if(p.stage==='COMPLETED')return{p:0,r:['Completed']};const ms=DB.milestones.filter(m=>m.proj===p.code),t=T(),done=ms.filter(m=>m.status==='COMPLETED').length,pr=ms.length?done/ms.length:0,el=Math.min(Math.max(dd(t,p.start)/Math.max(dd(p.deadline,p.start),1),0),1),bh=Math.max(0,el-pr),od=ms.filter(m=>m.status!=='COMPLETED'&&m.planned<t).length,pd=DB.production.filter(x=>x.proj===p.code).slice(-14),pl=sum(pd,'planned'),sf=pl?Math.max(0,1-sum(pd,'output')/pl):0,late=t>p.deadline;
+const z=-2.6+3.5*bh+.6*od+2.5*sf+(late?2:0)+({RED:.8,YELLOW:.3}[p.health]||0),r=[];if(bh>.1)r.push(`Progress ${Math.round(pr*100)}% is behind schedule`);if(od)r.push(od+' overdue milestone(s)');if(sf>.05)r.push(`Output ${Math.round(sf*100)}% below plan (14 days)`);if(late)r.push('Deadline has passed');if(p.health!=='GREEN')r.push('Health flag '+p.health);return{p:sig(z),r}}
+function qRisk(p){const pd=DB.production.filter(x=>x.proj===p.code).slice(-21);if(!pd.length)return{p:.05,r:['No production data']};const y=pd.map(x=>x.defects/x.output),[sl,ic]=fit(y),f=Math.max(0,ic+sl*(y.length+6)),on=DB.ncr.filter(n=>n.proj===p.code&&n.status!=='CLOSED').reduce((s,n)=>s+(n.severity==='CRITICAL'?2:1),0),ins=DB.inspections.filter(i=>i.proj===p.code),fl=ins.length?ins.filter(i=>i.result==='FAIL').length/ins.length:0,r=[`Forecast defect rate in 7 days: ${(f*100).toFixed(1)}%`];if(sl>3e-4)r.push('Defect rate trending upward');if(on)r.push('Open NCR weight '+on);if(fl>.15)r.push(`${Math.round(fl*100)}% of inspections failed`);return{p:sig(-2.3+22*f+.5*on+1.8*fl),r}}
+function sRisk(){return DB.suppliers.map(s=>{const po=DB.po.filter(x=>x.supplier===s.name),dl=po.filter(x=>x.status==='DELIVERED'&&x.delivered),lr=dl.length?dl.filter(x=>x.delivered>x.eta).length/dl.length:0,od=po.filter(x=>['ORDERED','PARTIAL'].includes(x.status)&&x.eta<T()).length,r=[];if(lr)r.push(`${Math.round(lr*100)}% of deliveries were late`);if(od)r.push(od+' open PO(s) past ETA');if(s.rating<=2)r.push('Low rating '+s.rating+'/5');return{n:s.name,p:sig(-2.2+3*lr+.9*od+.25*(5-s.rating)),r}}).sort((a,b)=>b.p-a.p)}
+const rk=x=>`<span class="bd ${bc(band(x.p))}">${band(x.p)} ${Math.round(x.p*100)}%</span>`,why=x=>`<ul class="rs">${(x.r.length?x.r:['No risk signals']).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`;
+function alerts(){const t=T(),a=[],P=rows('projects'),c=P.map(p=>p.code);
+rows('milestones').filter(m=>m.status!=='COMPLETED'&&m.planned<t).forEach(m=>a.push(['bad',`Milestone overdue: ${m.title} (${m.proj}, due ${m.planned})`]));
+P.filter(p=>p.health==='RED'&&p.stage!=='COMPLETED').forEach(p=>a.push(['bad',`Project ${p.code} is flagged RED`]));
+rows('ncr').filter(n=>n.severity==='CRITICAL'&&n.status!=='CLOSED').forEach(n=>a.push(['bad',`Critical NCR open: ${n.title} (${n.proj})`]));
+rows('shipments').filter(s=>s.status==='EXCEPTION').forEach(s=>a.push(['warn',`Shipment exception ${s.tracking} (${s.proj})`]));
+if(!CUST()){DB.po.filter(p=>['ORDERED','PARTIAL'].includes(p.status)&&p.eta<t).forEach(p=>a.push(['warn',`PO ${p.po} from ${p.supplier} is past ETA (${p.eta})`]));DB.inventory.filter(i=>i.qty<i.min).forEach(i=>a.push(['warn',`Low stock: ${i.sku} ${i.name} (${i.qty} < ${i.min})`]))}
+return a}
+/* ---- views ---- */
+const DEMO_PW='factoryiq',ROLE_LBL={ADMIN:'Administrator',PROGRAM:'Program manager',PRODUCTION:'Production',QUALITY:'Quality',SUPPLY:'Supply chain',SERVICE:'Service',CUSTOMER:'Customer'};
+function login(){let saved='';try{saved=localStorage.getItem('fiq_user')||''}catch(e){}
+$('#root').innerHTML=`<div class="lg"><aside class="lg-brand"><div class="lg-logo"><i>🏭</i>FactoryIQ</div><div><h2>Every project, line and shipment in one view.</h2><p>The Manufacturing Excellence Portal connects customers and internal teams across R&amp;D, NPI, production, quality, supply chain and after-sales service.</p><ul class="lg-feat"><li><em>📈</em><div><b>Live production &amp; quality</b><span>Output vs plan, first-pass yield and defect Pareto</span></div></li><li><em>🤖</em><div><b>Explainable AI risk predictions</b><span>Delivery, quality and supply risk with the signals behind each score</span></div></li><li><em>🔧</em><div><b>Customer self-service</b><span>Track your projects, raise repair (RMA) and warranty requests</span></div></li></ul></div><div class="lg-foot">© ${new Date().getFullYear()} FactoryIQ · Demo environment</div></aside>
+<section class="lg-form"><form class="lg-box" onsubmit="return doLogin(event)" autocomplete="on" novalidate><h1>Welcome back</h1><p class="mut">Sign in to your FactoryIQ account.</p>
+<label for="un">Username</label><input id="un" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="${esc(saved)}" placeholder="e.g. pm">
+<label for="pw">Password</label><div class="lg-pw"><input id="pw" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" onkeyup="capsChk(event)"><button type="button" id="pwt" onclick="pwTog()" aria-label="Show password">Show</button></div>
+<div id="lgcaps" class="lg-info" hidden>Caps Lock is on.</div>
+<div class="lg-row"><label><input type="checkbox" id="rm" ${saved?'checked':''}> Remember my username</label><a onclick="forgot()">Forgot password?</a></div>
+<button class="btn lg-btn" id="lgbtn">Sign in</button><div class="lg-err" id="lgerr" role="alert"></div>
+<div class="lg-div">Demo accounts</div><div class="lg-demo">${USERS.map(u=>`<button type="button" onclick="pick('${u[0]}')">${esc(u[1].replace(/ \(.*/,''))}<small>${esc(ROLE_LBL[u[2]])}${u[3]?' · '+esc(u[3]):''}</small></button>`).join('')}</div>
+<p class="lg-note">Click an account to fill it in. Every demo password is <code>${DEMO_PW}</code>. Customers see only their own projects; internal roles edit only their own modules.</p></form></section></div>`;
+setTimeout(()=>$(saved?'#pw':'#un').focus(),0)}
+function pick(u){$('#un').value=u;$('#pw').value=DEMO_PW;$('#lgerr').textContent='';$('#lgbtn').focus()}
+function pwTog(){const p=$('#pw'),s=p.type==='password';p.type=s?'text':'password';$('#pwt').textContent=s?'Hide':'Show';$('#pwt').setAttribute('aria-label',s?'Hide password':'Show password')}
+function capsChk(e){$('#lgcaps').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))}
+function forgot(){$('#lgerr').style.color='var(--mut)';$('#lgerr').textContent='This is a demo: there is no password reset. Use a demo account below.'}
+function doLogin(e){e.preventDefault();const un=$('#un').value.trim().toLowerCase(),pw=$('#pw').value,er=$('#lgerr'),b=$('#lgbtn'),bx=e.target;er.style.color='';er.textContent='';
+const fail=m=>{er.textContent=m;b.disabled=false;b.textContent='Sign in';bx.classList.remove('lg-shake');void bx.offsetWidth;bx.classList.add('lg-shake')};
+if(!un||!pw)return fail('Enter your username and password.'),false;
+b.disabled=true;b.textContent='Signing in…';
+setTimeout(()=>{const u=USERS.find(x=>x[0]===un);if(!u||pw!==DEMO_PW){fail('Incorrect username or password.');$('#pw').select();return}
+try{$('#rm').checked?localStorage.setItem('fiq_user',un):localStorage.removeItem('fiq_user')}catch(x){}
+enter(u[0])},450);return false}
+function enter(k){const u=USERS.find(x=>x[0]===k);me={u:u[0],n:u[1],r:u[2],c:u[3]};try{sessionStorage.setItem('fiq_me',u[0])}catch(e){}location.hash='dash';shell()}
+function out(){me=null;try{sessionStorage.removeItem('fiq_me')}catch(e){}login()}
+function shell(){$('#root').innerHTML=`<div class="app"><nav><b>🏭 FactoryIQ</b><small>Manufacturing Excellence Portal</small>${NAV.filter(n=>n[0]==='dash'||n[0]==='ins'||vis(n[0])).map(n=>`<a id="n_${n[0]}" onclick="location.hash='${n[0]}'">${n[1]}</a>`).join('')}</nav><main><div class="top"><span>${esc(me.n)} · ${esc(me.r)}</span><span><button class="btn sec sm" onclick="resetDemo()">Reset demo data</button> <button class="btn sec sm" onclick="out()">Sign out</button></span></div><div id="v"></div></main></div>`;route()}
+function route(){if(!me)return;const h=location.hash.slice(1)||'dash';document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.id==='n_'+h));charts.forEach(c=>c.destroy());charts=[];
+$('#v').innerHTML=h==='dash'?dash():h==='ins'?ins():M[h]&&vis(h)?mod(h):'<p>Not found or access denied.</p>';if(h==='dash')drawCharts();window.scrollTo(0,0)}
+function dash(){const t=T(),P=rows('projects'),pr=rows('production'),ms=rows('milestones'),dn=ms.filter(m=>m.status==='COMPLETED'),ot=dn.filter(m=>m.actual?m.actual<=m.planned:true).length,od=ms.filter(m=>m.status!=='COMPLETED'&&m.planned<t).length,pl=sum(pr,'planned'),o=sum(pr,'output'),d=sum(pr,'defects'),pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'-';
+const K=[['Active projects',P.filter(p=>p.stage!=='COMPLETED').length],['On-time milestones',pct(ot,dn.length),od+' overdue'],['Plan attainment',pct(o,pl),o.toLocaleString()+' of '+pl.toLocaleString()+' units'],['First-pass yield',pct(o-d,o),d+' defects'],['Open NCRs',rows('ncr').filter(n=>n.status!=='CLOSED').length],['Open repair cases',rows('rma').filter(r=>!['CLOSED','REJECTED'].includes(r.status)).length]];
+if(!CUST())K.push(['Late purchase orders',DB.po.filter(p=>['ORDERED','PARTIAL'].includes(p.status)&&p.eta<t).length],['Low-stock items',DB.inventory.filter(i=>i.qty<i.min).length]);
+const A=alerts();
+return `<h1>Dashboard</h1><div class="kpis">${K.map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="s">${k[2]||'&nbsp;'}</div></div>`).join('')}</div>
+<div class="g2"><div class="card"><b>Daily output vs plan</b><div class="ch"><canvas id="c1"></canvas></div></div><div class="card"><b>Portfolio health</b><div class="ch"><canvas id="c2"></canvas></div></div><div class="card"><b>Defect Pareto (inspections)</b><div class="ch"><canvas id="c3"></canvas></div></div>
+<div class="card"><b>Alerts (${A.length})</b><div style="max-height:230px;overflow:auto;margin-top:6px">${A.slice(0,12).map(a=>`<div class="al ${a[0]}">${esc(a[1])}</div>`).join('')||'<p class="mut">Nothing needs attention.</p>'}</div></div></div>
+<h2>Program portfolio</h2><div class="tw"><table><thead><tr><th>Project</th><th>Customer</th><th>Stage</th><th>Health</th><th>Progress</th><th>Deadline</th><th>Delivery risk</th></tr></thead><tbody>${P.filter(p=>p.stage!=='COMPLETED').map(p=>{const m=DB.milestones.filter(x=>x.proj===p.code),g=m.length?Math.round(100*m.filter(x=>x.status==='COMPLETED').length/m.length):0,r=dRisk(p);return`<tr><td>${esc(p.code)} ${esc(p.name)}</td><td>${esc(p.cust)}</td><td>${cell('stage',p.stage)}</td><td>${cell('health',p.health)}</td><td><div class="meter"><i style="width:${g}%"></i></div>${g}%</td><td>${p.deadline}</td><td>${rk(r)}</td></tr>`}).join('')}</tbody></table></div>`}
+function drawCharts(){if(!window.Chart)return;const pr=rows('production'),by={};pr.forEach(x=>{by[x.date]=by[x.date]||[0,0];by[x.date][0]+=x.planned;by[x.date][1]+=x.output});const ds=Object.keys(by).sort(),pc2={},P=rows('projects'),h=k=>P.filter(p=>p.stage!=='COMPLETED'&&p.health===k).length,c=P.map(p=>p.code);rows('inspections').forEach(i=>pc2[i.mode]=(pc2[i.mode]||0)+i.defects);const pk=Object.entries(pc2).sort((a,b)=>b[1]-a[1]);
+const o={responsive:true,maintainAspectRatio:false};charts=[new Chart($('#c1'),{type:'line',data:{labels:ds,datasets:[{label:'Planned',data:ds.map(d=>by[d][0]),borderColor:'#94a3b8',pointRadius:0,tension:.3},{label:'Output',data:ds.map(d=>by[d][1]),borderColor:'#0b5fff',pointRadius:0,tension:.3}]},options:o}),
+new Chart($('#c2'),{type:'doughnut',data:{labels:HL,datasets:[{data:HL.map(h),backgroundColor:['#22a06b','#f0a400','#d92d20']}]},options:o}),
+new Chart($('#c3'),{type:'bar',data:{labels:pk.map(x=>x[0]),datasets:[{label:'Defects',data:pk.map(x=>x[1]),backgroundColor:'#d92d20'}]},options:{...o,indexAxis:'y'}})]}
+function ins(){const P=rows('projects').filter(p=>p.stage!=='COMPLETED'),tb=(h,r)=>`<div class="tw"><table><thead><tr><th>${h}</th><th>Risk</th><th>Why</th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.n)}</td><td>${rk(x)}</td><td>${why(x)}</td></tr>`).join('')}</tbody></table></div>`,pr=f=>P.map(p=>({n:p.code+' '+p.name,...f(p)})).sort((a,b)=>b.p-a.p);
+return `<h1>AI insights: predictive risk</h1><p class="mut">Explainable models using milestones, output vs plan, defect trends, NCRs, inspections, supplier delivery history and stock levels. Each score lists the signals behind it.</p><h2>Delivery delay risk</h2>${tb('Project',pr(dRisk))}<h2>Quality risk (7-day defect forecast)</h2>${tb('Project',pr(qRisk))}${CUST()?'':`<h2>Supply disruption risk: suppliers</h2>${tb('Supplier',sRisk())}<h2>Supply disruption risk: inventory</h2>${tb('Item',DB.inventory.filter(i=>i.min).map(i=>{const r=i.qty/i.min,p=sig(3*(1-r)-.5+(i.lifecycle!=='ACTIVE'?1:0));return{n:i.sku+' '+i.name,p,r:[...(r<1?[`On hand ${i.qty} is below minimum ${i.min}`]:[]),...(i.lifecycle!=='ACTIVE'?['Lifecycle '+i.lifecycle]:[])]}}).filter(x=>x.p>=.35).sort((a,b)=>b.p-a.p))}`}`}
+let Q='';
+function mod(k){const m=M[k];let a=rows(k);if(Q)a=a.filter(r=>JSON.stringify(Object.values(r)).toLowerCase().includes(Q.toLowerCase()));
+return `<h1>${m.t} ${canC(k)?`<button class="btn" onclick="form('${k}')">+ New ${m.s}</button>`:''}</h1><div class="bar"><input placeholder="Search…" value="${esc(Q)}" onchange="Q=this.value;route()"></div><div class="tw"><table><thead><tr>${m.f.map(f=>`<th>${f[1]}</th>`).join('')}<th></th></tr></thead><tbody>${a.map(r=>`<tr>${m.f.map(f=>`<td>${cell(f[0],r[f[0]])}</td>`).join('')}<td style="white-space:nowrap">${canW(k)?`<button class="btn sec sm" onclick="form('${k}',${r.id})">Edit</button> <button class="btn sec sm" onclick="ask('${k}',${r.id})">Delete</button>`:''}</td></tr>`).join('')||`<tr><td colspan="9" class="mut">No records.</td></tr>`}</tbody></table></div>`}
+function fld(f,v){const n=f[0],o=f[2];v=v??'';if(Array.isArray(o)||o==='proj'){const L=o==='proj'?DB.projects.filter(p=>!CUST()||p.cust===me.c).map(p=>p.code):o;return`<select name="${n}">${L.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select>`}return`<input name="${n}" type="${o==='date'?'date':o==='num'?'number':'text'}" value="${esc(v)}" ${f===M.projects.f[0]?'required':''}>`}
+function form(k,eid){const m=M[k],r=eid?DB[k].find(x=>x.id===eid):{},fs=m.f.filter(f=>f[3]!=='auto'&&!(CUST()&&(f[0]==='cust'||f[0]==='status')));
+$('#md').innerHTML=`<form onsubmit="return sv(event,'${k}',${eid||0})"><h2>${eid?'Edit':'New'} ${m.s}</h2>${fs.map(f=>`<label>${f[1]}${fld(f,r[f[0]])}</label>`).join('')}<p><button class="btn">Save</button> <button type="button" class="btn sec" onclick="cl()">Cancel</button></p></form>`;$('#md').className='open'}
+function sv(e,k,eid){e.preventDefault();const m=M[k],d=Object.fromEntries(new FormData(e.target));m.f.forEach(f=>{if(f[2]==='num'&&d[f[0]]!==undefined)d[f[0]]=+d[f[0]]});
+if(eid)Object.assign(DB[k].find(x=>x.id===eid),d);else{const o={...m.def,...d,id:id++};if(CUST())o.cust=me.c;if(m.pre)o.number=m.pre+(1001+DB[k].length);DB[k].push(o)}save();cl();route();return false}
+function ask(k,eid){$('#md').innerHTML=`<div><h2>Delete this ${M[k].s}?</h2><p class="mut">This cannot be undone.</p><button class="btn red" onclick="del('${k}',${eid})">Yes, delete</button> <button class="btn sec" onclick="cl()">Cancel</button></div>`;$('#md').className='open'}
+function del(k,eid){DB[k]=DB[k].filter(x=>x.id!==eid);save();cl();route()}
+const cl=()=>{$('#md').className='';$('#md').innerHTML=''};
+function resetDemo(){id=1;DB=seed();save();route()}
+window.addEventListener('hashchange',()=>{Q='';route()});
+DB=load();try{const u=sessionStorage.getItem('fiq_me'),x=USERS.find(a=>a[0]===u);if(x){me={u:x[0],n:x[1],r:x[2],c:x[3]};shell()}else login()}catch(e){login()}
+</script></body></html>
